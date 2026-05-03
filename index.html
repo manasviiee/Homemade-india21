@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handmade India 🪔 – Artisan Crafts</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">Handmade India 🪔</a>
+      <ul class="navbar-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            🛒 Cart <span class="cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1 class="hero-title">✨ Handcrafted with Love, from India</h1>
+    <p class="hero-subtitle">Discover unique artisan products made by skilled craftspeople across India. Every purchase supports a local artisan.</p>
+    <a href="products.html" class="hero-btn">Shop All Products →</a>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="main-content">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">Handpicked favourites from our curated collection</p>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-brand">Handmade India 🪔</p>
+    <p>Celebrating the art of Indian craftsmanship &nbsp;|&nbsp; © 2024 Handmade India</p>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">🛒</span>
+    <span id="toastMsg">Added to cart!</span>
+  </div>
+
+  <script>
+    // ===== PRODUCT DATA =====
+    const products = [
+      {
+        id: 1,
+        name: "Terracotta Pottery Set",
+        category: "Pottery",
+        price: 849,
+        mrp: 1199,
+        desc: "Hand-thrown terracotta pots — bowls, pitchers & cups perfect for home & kitchen.",
+        img: "img_pottery.jpg"
+      },
+      {
+        id: 2,
+        name: "Ethnic Woven Textile",
+        category: "Textiles",
+        price: 1299,
+        mrp: 1999,
+        desc: "Vibrant hand-woven cotton fabric with traditional geometric patterns.",
+        img: "img_textile.jpg"
+      },
+      {
+        id: 3,
+        name: "Diamond Emerald Necklace",
+        category: "Jewellery",
+        price: 24999,
+        mrp: 34999,
+        desc: "Stunning gold necklace with diamonds and a pear-cut emerald centrepiece.",
+        img: "img_jewellery.jpg"
+      },
+      {
+        id: 4,
+        name: "Amigurumi Penguin Toy",
+        category: "Toys",
+        price: 599,
+        mrp: 899,
+        desc: "Adorable hand-crocheted penguin amigurumi — a perfect gift for all ages.",
+        img: "img_toy.jpg"
+      },
+      {
+        id: 5,
+        name: "Crochet Shoulder Bag",
+        category: "Bags",
+        price: 1499,
+        mrp: 2199,
+        desc: "Charming hand-crocheted shoulder bag with a bow detail and braided strap.",
+        img: "img_bag.jpg"
+      },
+      {
+        id: 6,
+        name: "Royal Carved Bed Frame",
+        category: "Furniture",
+        price: 89999,
+        mrp: 129999,
+        desc: "Majestic gold-carved wooden bed with Baroque-style detailing and tufted headboard.",
+        img: "img_furniture.jpg"
+      }
+    ];
+
+    localStorage.setItem('hiProducts', JSON.stringify(products));
+
+    // ===== RENDER PRODUCT CARDS =====
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <div class="product-category-tag">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="product-price">₹${p.price.toLocaleString('en-IN')} <span>₹${p.mrp.toLocaleString('en-IN')}</span></div>
+            <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart 🛒</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ===== CART FUNCTIONS =====
+    function getCart() {
+      return JSON.parse(localStorage.getItem('hiCart') || '[]');
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('hiCart', JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      let cart = getCart();
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      saveCart(cart);
+      showToast(`"${product.name}" added to cart!`);
+    }
+
+    function updateCartCount() {
+      const cart = getCart();
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').textContent = total;
+    }
+
+    // ===== TOAST =====
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ===== INIT =====
+    renderProducts();
+    updateCartCount();
+  </script>
+</body>
+</html>

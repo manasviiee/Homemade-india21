@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+<h2>Handmade India 🪔</h2>
+</div>
+
+<input id="id" placeholder="Enter Order ID">
+<button onclick="track()">Track</button>
+
+<div class="grid">
+<div id="s1">Ordered</div>
+<div id="s2">Packed</div>
+<div id="s3">Shipped</div>
+<div id="s4">Delivered</div>
+</div>
+
+<script>
+function track(){
+let step=Math.floor(Math.random()*4)+1;
+for(let i=1;i<=step;i++){
+document.getElementById("s"+i).style.color="green";
+}
+}
+</script>
+
+</body>
+</html>
